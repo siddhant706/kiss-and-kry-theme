@@ -132,3 +132,9 @@
 
 /* layout guard: full-bleed sections (100vw) must never create sideways scrolling */
 .page-wrapper { overflow-x: hidden; }
+
+/* Story quote card: keep text fitting inside the card on mobile */
+@media (max-width: 749px) {
+  [class*="ai-story-"][class*="__quote-text"], [class*="ai-story-"][class*="__quote-text"] * { font-size: 13px !important; line-height: 1.45 !important; }
+  [class*="ai-story-"][class*="__attribution"] { font-size: 10px !important; letter-spacing: 1px !important; }
+}
