@@ -791,9 +791,21 @@
       var header = document.querySelector('header, .header, #header-group');
       var offset = 0;
       if (header) { var cs = getComputedStyle(header); if (cs.position === 'sticky' || cs.position === 'fixed') offset = header.getBoundingClientRect().height; }
-      var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      var scroller = null, p = target.parentElement;
+      while (p && p !== document.body && p !== document.documentElement) {
+        var oy = getComputedStyle(p).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight + 1) { scroller = p; break; }
+        p = p.parentElement;
+      }
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      var behavior = reduce ? 'auto' : 'smooth';
+      if (scroller) {
+        var y1 = scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - offset;
+        scroller.scrollTo({ top: y1, behavior: behavior });
+      } else {
+        var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: y, behavior: behavior });
+      }
     });
   });
 })();
