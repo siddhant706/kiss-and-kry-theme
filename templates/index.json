@@ -874,7 +874,8 @@
                 "rating": 5,
                 "product_name": "Snugly Footies",
                 "product_image": "shopify://shop_images/DSC03282_copy.jpg"
-              }
+              },
+              "blocks": {}
             },
             "testimonial_2": {
               "type": "kk-testimonial",
@@ -886,7 +887,8 @@
                 "rating": 5,
                 "product_name": "Luxurious Bodysuits",
                 "product_image": "shopify://shop_images/Sunlit_Nursery_with_Smiling_Baby.jpg"
-              }
+              },
+              "blocks": {}
             },
             "testimonial_3": {
               "type": "kk-testimonial",
@@ -898,7 +900,8 @@
                 "rating": 5,
                 "product_name": "Cosy Rompers",
                 "product_image": "shopify://shop_images/DSC02950.webp"
-              }
+              },
+              "blocks": {}
             }
           },
           "block_order": [
