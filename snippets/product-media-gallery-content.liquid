@@ -131,6 +131,48 @@
   else
     assign sorted_media = selected_product.media
   endif
+
+  # Colour filter: show only photos tagged (in alt text) with the selected colour.
+  # Photos whose alt text names no colour of this product are treated as shared and show for every colour.
+  assign kk_selected_color = ''
+  assign kk_color_values = '' | split: ','
+  for kk_option in selected_product.options_with_values
+    assign kk_option_name = kk_option.name | downcase
+    if kk_option_name == 'color' or kk_option_name == 'colour'
+      assign kk_color_values = kk_option.values
+      assign kk_option_index = kk_option.position | minus: 1
+      assign kk_selected_color = selected_product.selected_or_first_available_variant.options[kk_option_index] | downcase
+    endif
+  endfor
+
+  if kk_selected_color != blank
+    assign kk_filtered_media = '' | split: ','
+    for media in sorted_media
+      assign kk_alt = media.alt | downcase
+      assign kk_tagged = false
+      assign kk_matches = false
+      for kk_value in kk_color_values
+        assign kk_value_l = kk_value | downcase
+        if kk_alt contains kk_value_l
+          assign kk_tagged = true
+          if kk_value_l == kk_selected_color
+            assign kk_matches = true
+          endif
+        endif
+      endfor
+      if kk_tagged == false or kk_matches
+        assign kk_found_media = selected_product.media | where: 'id', media.id
+        assign kk_filtered_media = kk_filtered_media | concat: kk_found_media
+      endif
+    endfor
+    if kk_filtered_media.size > 0
+      assign sorted_media = kk_filtered_media
+    endif
+    if sorted_media.size <= 1
+      assign render_slideshow_arrows = false
+      assign slideshow_class = 'product-media-gallery__slideshow--single-media slideshow--single-media'
+    endif
+  endif
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 
   # Determine if we're in single column mode (carousel or grid with one column)
