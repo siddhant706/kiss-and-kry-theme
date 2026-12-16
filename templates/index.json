@@ -914,6 +914,7 @@
       "block_order": [
         "ai_gen_block_2f2f21c_mKzVUJ"
       ],
+      "name": "Testimonial section",
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
