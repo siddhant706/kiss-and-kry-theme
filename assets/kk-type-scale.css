@@ -129,3 +129,6 @@
   [class*="ai-bento-"][class*="__card"]:nth-child(n+2) [class*="__overlay"] > span:not([class*="__product-eyebrow"]) { font-size: 12px !important; }
   [class*="ai-bento-"][class*="__description"] p { font-size: 13px !important; }
 }
+
+/* layout guard: full-bleed sections (100vw) must never create sideways scrolling */
+.page-wrapper { overflow-x: hidden; }

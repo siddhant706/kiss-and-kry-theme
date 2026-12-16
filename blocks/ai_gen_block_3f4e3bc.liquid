@@ -905,6 +905,7 @@
         <article
           class="ai-bento-{{ ai_gen_id }}__card{% if i == 1 %} ai-bento-{{ ai_gen_id }}__card--featured{% endif %}"
           data-category="{{ card_category }}"
+          {% if item != blank %}data-href="{{ item.url }}"{% endif %}
           style="--card-idx: {{ card_idx }};"
         >
           {% if i == 1 %}
@@ -924,16 +925,6 @@
             <span class="ai-bento-{{ ai_gen_id }}__label">BEDDING</span>
           {% else %}
             <span class="ai-bento-{{ ai_gen_id }}__label">BAMBOO</span>
-            <button
-              class="ai-bento-{{ ai_gen_id }}__wishlist"
-              type="button"
-              aria-label="Add product to wishlist"
-              aria-pressed="false"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.8 8.6c0 4.3-8.8 10-8.8 10s-8.8-5.7-8.8-10a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/>
-              </svg>
-            </button>
           {% endif %}
 
           {% if item != blank and item.featured_image %}
@@ -977,7 +968,7 @@
 
             <h3>
               {% if item != blank %}
-                {{ item.title | escape }}
+                <a class="ai-bento-{{ ai_gen_id }}__title-link" href="{{ item.url }}">{{ item.title | escape }}</a>
               {% else %}
                 Choose product {{ i }}
               {% endif %}
@@ -1065,14 +1056,13 @@
     class Bento extends HTMLElement {
       connectedCallback() {
 
-        // 1. Wishlist toggle
-        this.querySelectorAll('.ai-bento-{{ ai_gen_id }}__wishlist').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const isPressed = btn.getAttribute('aria-pressed') === 'true';
-            btn.setAttribute('aria-pressed', String(!isPressed));
-            btn.setAttribute('aria-label', isPressed ? 'Add product to wishlist' : 'Remove product from wishlist');
+        // 0. Whole tile opens the product page
+        this.querySelectorAll('.ai-bento-{{ ai_gen_id }}__card[data-href]').forEach((card) => {
+          card.addEventListener('click', (e) => {
+            if (e.defaultPrevented) return;
+            if (e.target.closest('a, button, form, input, select, textarea')) return;
+            const url = card.getAttribute('data-href');
+            if (url) window.location.assign(url);
           });
         });
 
