@@ -1,0 +1,23 @@
+/* Kiss & Kry mobile header polish */
+@media (max-width: 749px) {
+  /* search flush to the left page margin, same gutter as the content below */
+  #header-component .header__columns .search-action {
+    grid-area: leftA !important;
+    justify-self: start;
+  }
+  #header-component .header__columns .search-action .header-actions__action {
+    padding-inline: 0;
+    justify-content: flex-start;
+  }
+  /* icons in the brand olive, evenly spaced */
+  #header-component .header-actions__action,
+  #header-component .search-action,
+  #header-component .account-button {
+    color: #626b4c;
+  }
+  #header-component header-actions { gap: 6px; }
+  /* soft divider so the white header separates from the cream page */
+  #header-component {
+    border-bottom: 1px solid #ece8d8;
+  }
+}
