@@ -1,0 +1,42 @@
+{%- liquid
+  assign rating = block.settings.rating | default: 5
+  assign nm = block.settings.name | strip_html | strip
+  assign initials_value = block.settings.initials | strip_html | strip
+  if initials_value == blank and nm != blank
+    assign parts = nm | split: ' '
+    for p in parts limit: 2
+      assign initials_value = initials_value | append: p | slice: 0, 1 | upcase
+    endfor
+  endif
+  assign product_label = block.settings.product_name | strip_html | strip
+  assign avatar_image = block.settings.avatar
+  assign product_image = block.settings.product_image
+-%}
+<article class="ai-review-item__card" {{ block.shopify_attributes }}>
+  <p class="ai-review-item__stars" aria-label="{{ rating }} out of 5 stars">{% for star in (1..5) %}{% if star <= rating %}★{% else %}☆{% endif %}{% endfor %}</p>
+  <div class="ai-review-item__quote">{{ block.settings.quote }}</div>
+  <div class="ai-review-item__footer">
+    {% if avatar_image %}<img class="ai-review-item__avatar" src="{{ avatar_image | image_url: width: 100 }}" alt="" loading="lazy" width="34" height="34">{% else %}<span class="ai-review-item__avatar" aria-hidden="true">{{ initials_value }}</span>{% endif %}
+    <div class="ai-review-item__details">
+      <div class="ai-review-item__name">{{ nm }}</div>
+      <div class="ai-review-item__product">{{ product_label }}</div>
+    </div>
+    <div class="ai-review-item__thumb">{% if product_image %}<img src="{{ product_image | image_url: width: 100 }}" alt="{{ product_label | escape }}" loading="lazy" width="38" height="38">{% else %}{{ 'product-apparel-1' | placeholder_svg_tag }}{% endif %}</div>
+  </div>
+</article>
+{% schema %}
+{
+  "name": "Testimonial",
+  "tag": null,
+  "settings": [
+    { "type": "richtext", "id": "quote", "label": "Customer review", "default": "<p>Soft, comfortable and gentle on my baby's skin.</p>" },
+    { "type": "text", "id": "name", "label": "Customer name", "default": "Customer name" },
+    { "type": "text", "id": "initials", "label": "Initials (used when no avatar; auto-filled from the name if blank)" },
+    { "type": "image_picker", "id": "avatar", "label": "Customer avatar" },
+    { "type": "range", "id": "rating", "label": "Star rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+    { "type": "text", "id": "product_name", "label": "Product name", "default": "Product name" },
+    { "type": "image_picker", "id": "product_image", "label": "Product thumbnail" }
+  ],
+  "presets": [{ "name": "Testimonial" }]
+}
+{% endschema %}
