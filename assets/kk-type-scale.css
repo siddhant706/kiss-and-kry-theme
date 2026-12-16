@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Kiss & Kry - homepage type scale (one source of truth for text sizes)
+   H1 56/36 | H2 40/30 | H3 16 | lead 16/15 | quote 15 | body 14 | button 14
+   caption 12 | micro label 11 (never smaller)
+   ========================================================================== */
+:root {
+  --kk-h1: 56px; --kk-h2: 40px; --kk-h3: 16px; --kk-eyebrow: 13px;
+  --kk-lead: 16px; --kk-quote: 15px; --kk-body: 14px; --kk-btn: 14px;
+  --kk-caption: 12px; --kk-micro: 11px;
+}
+@media (max-width: 749px) {
+  :root { --kk-h1: 36px; --kk-h2: 30px; --kk-eyebrow: 12px; --kk-lead: 15px; }
+}
+
+/* ---------- H1 (hero titles) ---------- */
+.dh-title-line { font-size: var(--kk-h1) !important; line-height: 1.06 !important; }
+
+/* ---------- H2 (section headings) ---------- */
+[class*="ai-feature-showcase-title-"], [class*="ai-feature-showcase-title-"] *,
+[class*="ai-bento-"][class*="__heading"], [class*="ai-bento-"][class*="__heading"] *,
+[class*="ai-bamboo-"][class*="__heading"], [class*="ai-bamboo-"][class*="__heading"] *,
+[class*="ai-care-guide-"][class*="__title"], [class*="ai-care-guide-"][class*="__title"] *,
+[class*="ai-review-"][class*="__heading"], [class*="ai-review-"][class*="__heading"] *,
+[class*="ai-rich-"][class*="__heading"], [class*="ai-rich-"][class*="__heading"] *,
+[class*="ai-story-"][class*="__heading"], [class*="ai-story-"][class*="__heading"] *,
+[class*="faq-"][class*="__heading"], [class*="faq-"][class*="__heading"] *,
+[class*="nw-"][class*="__heading"], [class*="nw-"][class*="__heading"] *,
+[class*="ai-return-"][class*="__copy"] h1, [class*="ai-return-"][class*="__copy"] h2, [class*="ai-return-"][class*="__copy"] h3 {
+  font-size: var(--kk-h2) !important; line-height: 1.12 !important;
+}
+[class*="ai-return-"][class*="__copy"] { font-size: var(--kk-h2) !important; line-height: 1.12 !important; }
+[class*="ai-return-"][class*="__copy"] * { font-size: inherit !important; }
+
+/* ---------- Eyebrows ---------- */
+[class*="ai-feature-showcase-eyebrow-"], [class*="ai-feature-showcase-eyebrow-"] *,
+[class*="ai-bento-"][class*="__eyebrow"], [class*="ai-bento-"][class*="__eyebrow"] *,
+[class*="ai-bamboo-"][class*="__eyebrow"], [class*="ai-bamboo-"][class*="__eyebrow"] *,
+[class*="ai-care-guide-"][class*="__eyebrow"], [class*="ai-care-guide-"][class*="__eyebrow"] *,
+[class*="ai-review-"][class*="__eyebrow"], [class*="ai-review-"][class*="__eyebrow"] *,
+[class*="ai-rich-"][class*="__eyebrow"], [class*="ai-rich-"][class*="__eyebrow"] *,
+[class*="ai-story-"][class*="__eyebrow"], [class*="ai-story-"][class*="__eyebrow"] *,
+[class*="faq-"][class*="__eyebrow"], [class*="faq-"][class*="__eyebrow"] *,
+[class*="nw-"][class*="__eyebrow"], [class*="nw-"][class*="__eyebrow"] *,
+[class*="ai-return-"][class*="__eyebrow"], [class*="ai-return-"][class*="__eyebrow"] *,
+[class*="ai-cover-"][class*="__eyebrow"], [class*="ai-cover-"][class*="__eyebrow"] *,
+.dh-location {
+  font-size: var(--kk-eyebrow) !important;
+}
+
+/* ---------- Lead text (section descriptions) ---------- */
+[class*="ai-feature-showcase-description-"], [class*="ai-feature-showcase-description-"] *,
+[class*="ai-bamboo-"][class*="__description"], [class*="ai-bamboo-"][class*="__description"] *,
+[class*="ai-care-guide-"][class*="__description"],
+[class*="faq-"][class*="__description"], [class*="faq-"][class*="__description"] *,
+[class*="nw-"][class*="__description"], [class*="nw-"][class*="__description"] *,
+[class*="ai-return-"][class*="__description"], [class*="ai-return-"][class*="__description"] *,
+[class*="ai-story-"][class*="__paragraph"], [class*="ai-story-"][class*="__paragraph"] *,
+[class*="ai-cover-"][class*="__context"], [class*="ai-cover-"][class*="__context"] *,
+.dh-description {
+  font-size: var(--kk-lead) !important; line-height: 1.6 !important;
+}
+
+/* ---------- H3 (card / feature titles) ---------- */
+[class*="ai-feature-card-title-"], [class*="ai-feature-card-title-"] *,
+[class*="ai-care-guide-"][class*="__card-title"],
+[class*="ai-bamboo-"][class*="__feature-heading"], [class*="ai-bamboo-"][class*="__feature-heading"] *,
+[class*="ai-return-"][class*="__step-title"], [class*="ai-return-"][class*="__step-title"] *,
+[class*="faq-"][class*="__question-label"], [class*="faq-"][class*="__question-label"] * {
+  font-size: var(--kk-h3) !important;
+}
+
+/* ---------- Quotes ---------- */
+[class*="ai-review-"][class*="__quote"], [class*="ai-review-"][class*="__quote"] *,
+[class*="ai-story-"][class*="__quote-text"], [class*="ai-story-"][class*="__quote-text"] * {
+  font-size: var(--kk-quote) !important; line-height: 1.55 !important;
+}
+
+/* ---------- Body ---------- */
+[class*="ai-feature-card-description-"], [class*="ai-feature-card-description-"] *,
+[class*="ai-care-guide-"][class*="__card-description"],
+[class*="ai-bamboo-"][class*="__feature-copy"], [class*="ai-bamboo-"][class*="__feature-copy"] *,
+[class*="faq-"][class*="__panel-inner"], [class*="faq-"][class*="__panel-inner"] *,
+[class*="ai-return-"][class*="__step-desc"], [class*="ai-return-"][class*="__step-desc"] *,
+[class*="ai-story-"][class*="__signoff"], [class*="ai-story-"][class*="__signoff"] *,
+[class*="ai-bento-"][class*="__description"] p,
+[class*="kf__tagline-"] {
+  font-size: var(--kk-body) !important; line-height: 1.6 !important;
+}
+
+/* ---------- Buttons / CTAs ---------- */
+[class*="ai-feature-showcase-cta-"], [class*="ai-feature-card-cta-"],
+[class*="nw-"][class*="__button"], [class*="ai-return-"][class*="__cta"],
+[class*="ai-bamboo-"][class*="__link"], [class*="ai-marquee-"][class*="__item"],
+[class*="ai-bento-"][class*="__product-one-button"] {
+  font-size: var(--kk-btn) !important;
+}
+[class*="ai-bento-"][class*="__cart-button"],
+[class*="ai-bento-"][class*="__filter-btn"],
+[class*="ai-bento-"][class*="__product-one-details"],
+[class*="ai-rich-"][class*="__follow"], [class*="ai-rich-"][class*="__promo"],
+.dh-link, .dh-card-price {
+  font-size: 13px !important;
+}
+
+/* ---------- Captions / meta ---------- */
+[class*="ai-review-"][class*="__name"] { font-size: 13px !important; }
+[class*="ai-review-"][class*="__product"],
+[class*="ai-story-"][class*="__attribution"], [class*="ai-story-"][class*="__tagline"],
+[class*="ai-return-"][class*="__step-number"], [class*="ai-return-"][class*="__timeline-label"],
+[class*="ai-return-"][class*="__pill"],
+[class*="nw-"][class*="__policy"], [class*="nw-"][class*="__privacy"], [class*="nw-"][class*="__item"],
+[class*="kf__copyright-"], [class*="kf__legal-"], [class*="kf__legal-"] a {
+  font-size: var(--kk-caption) !important;
+}
+[class*="ai-return-"][class*="__timeline-note"], [class*="ai-return-"][class*="__closing"],
+[class*="kf__value-"], [class*="kf__nav-"] a { font-size: 13px !important; }
+
+/* ---------- Micro labels (uppercase tags and badges) ---------- */
+[class*="ai-bento-"][class*="__label"], [class*="ai-bento-"][class*="__product-eyebrow"],
+[class*="kf__label-"] { font-size: var(--kk-micro) !important; letter-spacing: 0.08em !important; }
+[class*="ai-story-"][class*="__badge-label"], [class*="ai-return-"][class*="__reward-caption"],
+[class*="ai-bamboo-"][class*="__badge"] p:last-child { font-size: 10px !important; }
+[class*="kf__arrow-"] { font-size: 14px !important; }
+
+/* ---------- Small product cards in the bento grid ---------- */
+[class*="ai-bento-"][class*="__card"]:nth-child(n+2) [class*="__overlay"] h3 { font-size: 15px !important; line-height: 1.25 !important; }
+@media (max-width: 749px) {
+  [class*="ai-bento-"][class*="__card"]:nth-child(n+2) [class*="__overlay"] h3 { font-size: 13px !important; }
+  [class*="ai-bento-"][class*="__card"]:nth-child(n+2) [class*="__overlay"] > span:not([class*="__product-eyebrow"]) { font-size: 12px !important; }
+  [class*="ai-bento-"][class*="__description"] p { font-size: 13px !important; }
+}
