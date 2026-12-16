@@ -344,7 +344,6 @@
     border-radius: 50%;
   }
 
-  /* Wishlist icon hover & highlight */
   .ai-bento-{{ ai_gen_id }}__wishlist {
     position: absolute;
     z-index: 3;
@@ -1065,6 +1064,7 @@
 
     class Bento extends HTMLElement {
       connectedCallback() {
+
         // 1. Wishlist toggle
         this.querySelectorAll('.ai-bento-{{ ai_gen_id }}__wishlist').forEach((btn) => {
           btn.addEventListener('click', (e) => {
