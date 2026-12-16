@@ -1166,7 +1166,7 @@
             "enable_2": true,
             "question_2": "<p>How do returns work?</p>",
             "answer_2": "<p>We want you to love every Kiss and Kry purchase. If something isn't right, contact our support team within the applicable return period and we'll guide you through the return or exchange process.</p>",
-            "enable_3": true,
+            "enable_3": false,
             "question_3": "<p>How do I choose the right size?</p>",
             "answer_3": "<p>Check our size guide before ordering. It includes measurements and fit guidance to help you choose the right size for your little one. If you're unsure, contact us and we'll help.</p>",
             "enable_4": true,
