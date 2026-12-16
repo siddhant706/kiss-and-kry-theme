@@ -653,6 +653,40 @@
       animation: none !important;
     }
   }
+  /* ===== KK why-bamboo readability refresh ===== */
+  .ai-bamboo-{{ ai_gen_id }}__eyebrow { font-size: 12px; letter-spacing: 0.2em; }
+  .ai-bamboo-{{ ai_gen_id }}__description { font-size: 16px; line-height: 1.65; max-width: 520px; }
+  .ai-bamboo-{{ ai_gen_id }}__grid { row-gap: 28px; column-gap: clamp(20px, 3vw, 40px); }
+  .ai-bamboo-{{ ai_gen_id }}__feature { grid-template-columns: 38px minmax(0, 1fr); column-gap: 14px; }
+  .ai-bamboo-{{ ai_gen_id }}__icon { width: 38px; height: 38px; }
+  .ai-bamboo-{{ ai_gen_id }}__icon svg { width: 19px; height: 19px; }
+  .ai-bamboo-{{ ai_gen_id }}__feature-heading { font-size: 17px; line-height: 1.3; margin: 2px 0 6px; }
+  .ai-bamboo-{{ ai_gen_id }}__feature-copy { font-size: 14px; line-height: 1.6; }
+  .ai-bamboo-{{ ai_gen_id }}__badge p:last-child { font-size: 9px; max-width: 80px; }
+  .ai-bamboo-{{ ai_gen_id }}__actions { margin-top: 30px; }
+  .ai-bamboo-{{ ai_gen_id }}__link {
+    min-height: 46px; padding: 12px 26px;
+    border: 1px solid currentColor; border-radius: 999px;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
+  }
+  .ai-bamboo-{{ ai_gen_id }}__link:hover { text-decoration: none; transform: translateY(-2px); background: rgba(246, 243, 229, 0.12); }
+  @media (max-width: 900px) and (min-width: 701px) {
+    .ai-bamboo-{{ ai_gen_id }}__feature { grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; }
+    .ai-bamboo-{{ ai_gen_id }}__icon { width: 34px; height: 34px; }
+    .ai-bamboo-{{ ai_gen_id }}__feature-heading { font-size: 16px; }
+    .ai-bamboo-{{ ai_gen_id }}__feature-copy { font-size: 13.5px; }
+  }
+  @media (max-width: 700px) {
+    .ai-bamboo-{{ ai_gen_id }}__eyebrow { font-size: 11px; }
+    .ai-bamboo-{{ ai_gen_id }}__description { font-size: 15px; }
+    .ai-bamboo-{{ ai_gen_id }}__grid { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+    .ai-bamboo-{{ ai_gen_id }}__feature { grid-template-columns: 38px minmax(0, 1fr); column-gap: 14px; }
+    .ai-bamboo-{{ ai_gen_id }}__icon { width: 38px; height: 38px; }
+    .ai-bamboo-{{ ai_gen_id }}__feature-heading { font-size: 16px; }
+    .ai-bamboo-{{ ai_gen_id }}__feature-copy { font-size: 14px; }
+    .ai-bamboo-{{ ai_gen_id }}__badge p:last-child { font-size: 8px; max-width: 70px; }
+    .ai-bamboo-{{ ai_gen_id }}__link { width: 100%; justify-content: center; }
+  }
 {% endstyle %}
 
 <why-bamboo-{{ ai_gen_id }} class="ai-bamboo-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
@@ -729,13 +763,14 @@
       </div>
 
       <div class="ai-bamboo-{{ ai_gen_id }}__actions">
-        {% if block.settings.primary_label != blank or block.settings.primary_url != blank %}
+        {% if block.settings.show_primary_button and block.settings.primary_label != blank %}
           <a class="ai-bamboo-{{ ai_gen_id }}__button" href="{{ block.settings.primary_url | default: '#' }}">
             {{ block.settings.primary_label }}
           </a>
         {% endif %}
-        {% if block.settings.secondary_label != blank or block.settings.secondary_url != blank %}
-          <a class="ai-bamboo-{{ ai_gen_id }}__link" href="{{ block.settings.secondary_url | default: '#' }}">
+        {% if block.settings.secondary_label != blank %}
+          {%- assign kk_target = block.settings.secondary_scroll_target | strip | remove: '#' | remove: 'shopify-section-' -%}
+          <a class="ai-bamboo-{{ ai_gen_id }}__link" href="{% if block.settings.secondary_url != blank %}{{ block.settings.secondary_url }}{% elsif kk_target != blank %}#shopify-section-{{ kk_target }}{% else %}#{% endif %}"{% if block.settings.secondary_url == blank and kk_target != blank %} data-kk-scroll="{{ kk_target | escape }}"{% endif %}>
             {{ block.settings.secondary_label }}
           </a>
         {% endif %}
@@ -743,6 +778,26 @@
     </div>
   </div>
 </why-bamboo-{{ ai_gen_id }}>
+<script>
+(function () {
+  var root = document.currentScript && document.currentScript.previousElementSibling;
+  var scope = root || document;
+  scope.querySelectorAll('[data-kk-scroll]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var key = a.getAttribute('data-kk-scroll');
+      var target = document.getElementById('shopify-section-' + key) || document.querySelector('[id$="__' + key + '"]');
+      if (!target) return;
+      e.preventDefault();
+      var header = document.querySelector('header, .header, #header-group');
+      var offset = 0;
+      if (header) { var cs = getComputedStyle(header); if (cs.position === 'sticky' || cs.position === 'fixed') offset = header.getBoundingClientRect().height; }
+      var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+})();
+</script>
 
 <script>
   (() => {
@@ -1078,7 +1133,20 @@
     {
       "type": "url",
       "id": "secondary_url",
-      "label": "Secondary link"
+      "label": "Secondary link (overrides scroll target)"
+    },
+    {
+      "type": "text",
+      "id": "secondary_scroll_target",
+      "label": "Secondary link: scroll to section ID",
+      "default": "1793638704ea5290b8",
+      "info": "Section ID of the care guide section. Used when no link is set."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_primary_button",
+      "label": "Show primary button",
+      "default": false
     },
     {
       "type": "header",
