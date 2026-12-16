@@ -138,7 +138,7 @@
   assign kk_color_values = '' | split: ','
   for kk_option in selected_product.options_with_values
     assign kk_option_name = kk_option.name | downcase
-    if kk_option_name == 'color' or kk_option_name == 'colour'
+    if kk_option_name == 'color' or kk_option_name == 'colour' or kk_option_name == 'print' or kk_option_name == 'pattern'
       assign kk_color_values = kk_option.values
       assign kk_option_index = kk_option.position | minus: 1
       assign kk_selected_color = selected_product.selected_or_first_available_variant.options[kk_option_index] | downcase
